@@ -102,7 +102,7 @@ Tabel berikut menginventarisasi seluruh simbol matematis yang tercantum dalam [`
 | $T_{\mu\nu}$ | Tensor energi-momentum pada persamaan medan Einstein (`P49, P53, P55`). | $\text{J}\,\text{m}^{-3}$ (SI) atau $\text{m}^{-2}$ ($G=c=1$) `[Repository Gap — Author Clarification Required]` |
 | $c$ | Kecepatan cahaya di ruang hampa (tersirat $c = 1$ pada `P49–P55` karena faktor SI $c^{-4}$ tidak dituliskan). | $\text{m}\,\text{s}^{-1}$ (atau $1$ pada satuan natural) `[Repository Gap — Author Clarification Required]` |
 | $\Delta x, \Delta p$ | Ketidakpastian posisi ($\Delta x$) dan momentum ($\Delta p$) pada pertidaksamaan Heisenberg (`P59–P71`). | m dan $\text{kg}\,\text{m}\,\text{s}^{-1}$; tautan fluida-kuantum `[Repository Gap — Author Clarification Required]` |
-| $\hbar, h$ | Konstanta Planck tereduksi ($$\hbar = h / (2(\pi))$$) dan konstanta Planck ($h$) pada `P59–P71`. | $\text{J}\,\text{s}$ (SI); konsistensi dimensi $(15 \times \sigma)^{-1} \times I_\zeta$ `[Repository Gap — Author Clarification Required]` |
+| $\hbar, h$ | Konstanta Planck tereduksi ($\hbar = h / (2\pi)$) dan konstanta Planck ($h$) pada `P59–P71`. | $\text{J}\,\text{s}$ (SI); konsistensi dimensi $(15 \times \sigma)^{-1} \times I_\zeta$ `[Repository Gap — Author Clarification Required]` |
 | $t, \frac{d}{dt}$ | Variabel waktu dan operator turunan waktu pada ekspansi Domain 5 (`P75–P81`). | s (SI); ketergantungan waktu $m(t), x(t)$ `[Repository Gap — Author Clarification Required]` |
 | $i, k, n, x$ | Indeks penjumlahan ($i, k$), batas atas varian ($n$ pada `P75`), dan variabel basis sekunder ($x$ pada `P75, P77`) dalam ekspansi binomial termasuk $x^k, m^k, m^{m+2}, m^m$. | Nondimensi atau sama dengan $m$ `[Repository Gap — Author Clarification Required]` |
 | $\mathbf{u}, p, \nu$ | Medan kecepatan fluida ($\mathbf{u}$), tekanan ($p$), dan viskositas kinematik ($\nu$) pada persamaan kontinum Navier-Stokes acuan. | $\text{m}\,\text{s}^{-1}$, Pa, $\text{m}^2\,\text{s}^{-1}$; reduksi PDE ke batas aljabar `[Repository Gap — Author Clarification Required]` |
@@ -721,7 +721,9 @@ flowchart LR
 - **Parameter Input:** `--branch` (`A`, `B`, `E`, `H`, `D5`), `--equation` (`1..7`, `E1..E4`, `H0..H7`, `D1..D5`, atau `P07..P81`), `--domain` (`robotics`, `fluid-dynamics`, `signal-processing`).
 - **Logika Eksekusi:**
   1. Mengambil persamaan penutup acuan, misalnya Cabang A Langkah 7 (`P29`):
-     ($$\Delta_{(P_{(Square)} - P_{(Circle)})} = \left[\left(4 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times a\right]$$)
+     $$
+     \Delta_{(P_{(Square)} - P_{(Circle)})} = \left[\left(4 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times a\right]
+     $$
   2. Memetakan variabel simbolik ke konsep teknik nyata pada tiga domain teruji sambil menjaga batas `[Repository Gap — Author Clarification Required]`.
 
 - **Contoh 1 — Domain Robotika dan Sistem Otonom (`--domain=robotics`):**
@@ -740,22 +742,30 @@ flowchart LR
 1. **Audit Pengelompokan Langkah 3 (`P11`):**
    Dari $\Delta P = (4 - \pi) \times a = (4 \times a) - (\pi \times a)$, isolasi $\pi$ secara homogen menuntut pengelompokan eksplisit:
 
-   ($$\pi = \frac{(4 \times a) - \Delta_{(P_{(Square)} - P_{(Circle)})}}{a} = 4 - \frac{\Delta_{(P_{(Square)} - P_{(Circle)})}}{a}$$)
+   $$
+   \pi = \frac{(4 \times a) - \Delta_{(P_{(Square)} - P_{(Circle)})}}{a} = 4 - \frac{\Delta_{(P_{(Square)} - P_{(Circle)})}}{a}
+   $$
 
    Ekspresi manuskrip `P11`, `P19`, dan `P21` secara tepat menulis `((4 × a) - ∆_P) / a` sehingga kehomogenan dimensi tetap terjaga untuk setiap $a \neq 0$, berbeda dengan draf OCR awal tanpa tanda kurung `(4 - ∆_P)/a`.
 
 2. **Transisi Koefisien** $\frac{8\pi}{30} \to \frac{4}{15}$ **dan Invarian Normalisasi Kuadran** `solver.py`:
    Pada `P09` dan `P33`, manuskrip mendefinisikan kopling lingkaran penuh sebagai:
 
-   ($$\sigma_{\text{manuscript}} = \left(\frac{8 \times \pi}{30}\right) \times I_\zeta = \frac{4\pi}{15} \times I_\zeta$$)
+   $$
+   \sigma_{\text{manuscript}} = \left(\frac{8 \times \pi}{30}\right) \times I_\zeta = \frac{4\pi}{15} \times I_\zeta
+   $$
 
    yang disederhanakan pada `P15` dan `P39` (membagi $8$ dan $30$ dengan $2$), menghasilkan rekonstruksi pada `P25` dan `P43`:
 
-   ($$\pi = \left(4^{(-1)} \times 15 \times \sigma_{\text{manuscript}}\right) \times I_\zeta^{(-1)}$$)
+   $$
+   \pi = \left(4^{(-1)} \times 15 \times \sigma_{\text{manuscript}}\right) \times I_\zeta^{(-1)}
+   $$
 
    Sebaliknya, `solver.py` (baris `102` dan `170`) memakai normalisasi satu kuadran Kartesius ($8/4 = 2$, $\frac{2}{30} = \frac{1}{15}$):
 
-   ($$\sigma_{\text{quad}} = 4^{(-1)} \times \sigma_{\text{manuscript}} = \frac{\pi \times I_\zeta}{15} \iff \pi = \left(15 \times \sigma_{\text{quad}}\right) \times I_\zeta^{(-1)}$$)
+   $$
+   \sigma_{\text{quad}} = 4^{(-1)} \times \sigma_{\text{manuscript}} = \frac{\pi \times I_\zeta}{15} \iff \pi = \left(15 \times \sigma_{\text{quad}}\right) \times I_\zeta^{(-1)}
+   $$
 
    Keduanya ekuivalen secara matematis selama rasio $\sigma_{\text{quad}} = 4^{-1} \times \sigma_{\text{manuscript}}$ (atau $\sigma_{\text{manuscript}} = 4 \times \sigma_{\text{quad}}$) dipertahankan. Sebagai catatan transparansi kode repositori, skrip visualisasi opsional `generate_simulation.py` pada baris `130` (`sigma_ms = sigma_quad / 4.0`) dan baris `808` (`σ_quad = 4 × σ_ms`) memuat label resiprokal terbalik dibandingkan konvensi matematis `solver.py`; dokumen ini menegaskan `solver.py` dan persamaan manuskrip sebagai rujukan kebenaran numerik yang sah.
 
