@@ -722,9 +722,7 @@ flowchart LR
 - **Logika Eksekusi:**
   1. Mengambil persamaan penutup acuan, misalnya Cabang A Langkah 7 (`P29`):
 
-     $$
-     \Delta_{(P_{(Square)} - P_{(Circle)})} = \left[\left(4 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times a\right]
-     $$
+     $$\Delta_{(P_{(Square)} - P_{(Circle)})} = \left[\left(4 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times a\right]$$
      
   3. Memetakan variabel simbolik ke konsep teknik nyata pada tiga domain teruji sambil menjaga batas `[Repository Gap — Author Clarification Required]`.
 
@@ -744,30 +742,22 @@ flowchart LR
 1. **Audit Pengelompokan Langkah 3 (`P11`):**
    Dari $\Delta P = (4 - \pi) \times a = (4 \times a) - (\pi \times a)$, isolasi $\pi$ secara homogen menuntut pengelompokan eksplisit:
 
-   $$
-   \pi = \frac{(4 \times a) - \Delta_{(P_{(Square)} - P_{(Circle)})}}{a} = 4 - \frac{\Delta_{(P_{(Square)} - P_{(Circle)})}}{a}
-   $$
+   $$\pi = \frac{(4 \times a) - \Delta_{(P_{(Square)} - P_{(Circle)})}}{a} = 4 - \frac{\Delta_{(P_{(Square)} - P_{(Circle)})}}{a}$$
 
    Ekspresi manuskrip `P11`, `P19`, dan `P21` secara tepat menulis `((4 × a) - ∆_P) / a` sehingga kehomogenan dimensi tetap terjaga untuk setiap $a \neq 0$, berbeda dengan draf OCR awal tanpa tanda kurung `(4 - ∆_P)/a`.
 
 3. **Transisi Koefisien** $\frac{8\pi}{30} \to \frac{4}{15}$ **dan Invarian Normalisasi Kuadran** `solver.py`:
    Pada `P09` dan `P33`, manuskrip mendefinisikan kopling lingkaran penuh sebagai:
 
-   $$
-   \sigma_{\text{manuscript}} = \left(\frac{8 \times \pi}{30}\right) \times I_\zeta = \frac{4\pi}{15} \times I_\zeta
-   $$
+   $$\sigma_{\text{manuscript}} = \left(\frac{8 \times \pi}{30}\right) \times I_\zeta = \frac{4\pi}{15} \times I_\zeta$$
 
    yang disederhanakan pada `P15` dan `P39` (membagi $8$ dan $30$ dengan $2$), menghasilkan rekonstruksi pada `P25` dan `P43`:
 
-   $$
-   \pi = \left(4^{(-1)} \times 15 \times \sigma_{\text{manuscript}}\right) \times I_\zeta^{(-1)}
-   $$
+   $$\pi = \left(4^{(-1)} \times 15 \times \sigma_{\text{manuscript}}\right) \times I_\zeta^{(-1)}$$
 
    Sebaliknya, `solver.py` (baris `102` dan `170`) memakai normalisasi satu kuadran Kartesius ($8/4 = 2$, $\frac{2}{30} = \frac{1}{15}$):
 
-   $$
-   \sigma_{\text{quad}} = 4^{(-1)} \times \sigma_{\text{manuscript}} = \frac{\pi \times I_\zeta}{15} \iff \pi = \left(15 \times \sigma_{\text{quad}}\right) \times I_\zeta^{(-1)}
-   $$
+   $$\sigma_{\text{quad}} = 4^{(-1)} \times \sigma_{\text{manuscript}} = \frac{\pi \times I_\zeta}{15} \iff \pi = \left(15 \times \sigma_{\text{quad}}\right) \times I_\zeta^{(-1)}$$
 
    Keduanya ekuivalen secara matematis selama rasio $\sigma_{\text{quad}} = 4^{-1} \times \sigma_{\text{manuscript}}$ (atau $\sigma_{\text{manuscript}} = 4 \times \sigma_{\text{quad}}$) dipertahankan. Sebagai catatan transparansi kode repositori, skrip visualisasi opsional `generate_simulation.py` pada baris `130` (`sigma_ms = sigma_quad / 4.0`) dan baris `808` (`σ_quad = 4 × σ_ms`) memuat label resiprokal terbalik dibandingkan konvensi matematis `solver.py`; dokumen ini menegaskan `solver.py` dan persamaan manuskrip sebagai rujukan kebenaran numerik yang sah.
 
