@@ -242,7 +242,8 @@ class TestSamuelNavierStokesSolver(unittest.TestCase):
           5. Mermaid syntax traps ('<br>', pipes inside node labels, '>' inside edge labels)
              that cause GitHub 'Unable to render rich display'
           6. Emphasis-wrapped inline '$...$' or table inline math with '\\text{...}' spaces / '|'
-          7. Obsolete 'Pages 1–4' or 'Pages 1–5' references (must match 6-page PDF 'Pages 1–6')
+          7. Obsolete 'Pages 1–4', 'Pages 1–5', or 'Pages 1–6' references (must match 8-page PDF 'Pages 1–8')
+          8. Forbidden BibTeX blocks ('```bibtex' or '@misc{')
         """
         with open("README.md", "r", encoding="utf-8") as f:
             content = f.read()
@@ -381,10 +382,13 @@ class TestSamuelNavierStokesSolver(unittest.TestCase):
                         f"Line {line_no} table inline math contains pipe '|': ${expr}$",
                     )
 
-        # 8. Ensure accurate 6-page PDF representation
-        self.assertIn("Pages 1–6", content, "README.md should accurately reference Pages 1–6 of the updated PDF")
+        # 8. Ensure accurate 8-page PDF representation and strict zero-BibTeX policy
+        self.assertIn("Pages 1–8", content, "README.md should accurately reference Pages 1–8 of the updated PDF")
         self.assertNotIn("Pages 1–4", content, "README.md contains obsolete Pages 1–4 reference")
         self.assertNotIn("Pages 1–5", content, "README.md contains obsolete Pages 1–5 reference")
+        self.assertNotIn("Pages 1–6", content, "README.md contains obsolete Pages 1–6 reference")
+        self.assertNotIn("```bibtex", content.lower(), "README.md must not contain any BibTeX code block")
+        self.assertNotIn("@misc{", content, "README.md must not contain any BibTeX @misc entry")
 
 
 if __name__ == "__main__":

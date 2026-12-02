@@ -1,0 +1,14 @@
+# Python caches and local virtual environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+
+# Agent / workspace-local WIP folders
+.agents/
+purba_ai/
+tests_purba_ai/
+tests_e2e/
+
+# Microsoft Office temporary lock files
+~$*

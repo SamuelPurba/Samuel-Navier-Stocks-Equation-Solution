@@ -102,7 +102,7 @@ Tabel berikut menginventarisasi seluruh simbol matematis yang tercantum dalam [`
 | $T_{\mu\nu}$ | Tensor energi-momentum pada persamaan medan Einstein (`P49, P53, P55`). | $\text{J}\,\text{m}^{-3}$ (SI) atau $\text{m}^{-2}$ ($G=c=1$) `[Repository Gap — Author Clarification Required]` |
 | $c$ | Kecepatan cahaya di ruang hampa (tersirat $c = 1$ pada `P49–P55` karena faktor SI $c^{-4}$ tidak dituliskan). | $\text{m}\,\text{s}^{-1}$ (atau $1$ pada satuan natural) `[Repository Gap — Author Clarification Required]` |
 | $\Delta x, \Delta p$ | Ketidakpastian posisi ($\Delta x$) dan momentum ($\Delta p$) pada pertidaksamaan Heisenberg (`P59–P71`). | m dan $\text{kg}\,\text{m}\,\text{s}^{-1}$; tautan fluida-kuantum `[Repository Gap — Author Clarification Required]` |
-| $\hbar, h$ | Konstanta Planck tereduksi ($\hbar$ = h / (2 $\times$ $\pi$)) dan konstanta Planck ($h$) pada `P59–P71`. | $\text{J}\,\text{s}$ (SI); konsistensi dimensi $(15 \times \sigma)^{-1} \times I_\zeta$ `[Repository Gap — Author Clarification Required]` |
+| $\hbar, h$ | Konstanta Planck tereduksi ($\hbar = h / (2 \times \pi)$) dan konstanta Planck ($h$) pada `P59–P71`. | $\text{J}\,\text{s}$ (SI); konsistensi dimensi $(15 \times \sigma)^{-1} \times I_\zeta$ `[Repository Gap — Author Clarification Required]` |
 | $t, \frac{d}{dt}$ | Variabel waktu dan operator turunan waktu pada ekspansi Domain 5 (`P75–P81`). | s (SI); ketergantungan waktu $m(t), x(t)$ `[Repository Gap — Author Clarification Required]` |
 | $i, k, n, x$ | Indeks penjumlahan ($i, k$), batas atas varian ($n$ pada `P75`), dan variabel basis sekunder ($x$ pada `P75, P77`) dalam ekspansi binomial termasuk $x^k, m^k, m^{m+2}, m^m$. | Nondimensi atau sama dengan $m$ `[Repository Gap — Author Clarification Required]` |
 | $\mathbf{u}, p, \nu$ | Medan kecepatan fluida ($\mathbf{u}$), tekanan ($p$), dan viskositas kinematik ($\nu$) pada persamaan kontinum Navier-Stokes acuan. | $\text{m}\,\text{s}^{-1}$, Pa, $\text{m}^2\,\text{s}^{-1}$; reduksi PDE ke batas aljabar `[Repository Gap — Author Clarification Required]` |
@@ -181,7 +181,7 @@ tetap bernilai berhingga, tidak nol untuk kernel positif yang memadai, dan memil
 
 - **Cakupan yang Diselesaikan Secara Eksplisit dalam Repositori:**
   - Isolasi aljabar konstanta $\pi$ baik dari relasi diferensial keliling/tekanan (Cabang A, `P07–P29`) maupun relasi diferensial luas (Cabang B, `P31–P47`).
-  - Eliminasi simbolik $\pi$ melalui operator invers $I_\zeta^{-1}$ dan notasi pangkat negatif ($4^{-1}$, $I_\zeta^{(-1)}$, $(15 \times \sigma)^{(-1)}$).
+  - Eliminasi simbolik $\pi$ melalui operator invers $I_\zeta^{-1}$ dan notasi pangkat negatif ($4^{-1}$, $4^{-2}$, $I_\zeta^{(-1)}$, $(15 \times \sigma)^{(-1)}$).
   - Penurunan aljabar berurutan pada lima domain manuskrip (`P07–P81`) serta inventarisasi lengkap paragraf sumber (`P01–P85`, `Pages 1–8`).
   - Verifikasi numerik presisi ganda IEEE-754 untuk Cabang A melalui `solver.py` (nol dependensi eksternal) dengan galat residu tepat `0.0000000000000000e+00`, dilengkapi perender visualisasi opsional `generate_simulation.py`.
 - **Celah Terbuka dan Batasan Fisik (`[Repository Gap — Author Clarification Required]`):**
@@ -212,10 +212,10 @@ tetap bernilai berhingga, tidak nol untuk kernel positif yang memadai, dan memil
 | **Step 3 (`P11, P35`)** | Isolasi Rasio Aljabar $\pi$ | $\pi = \frac{(4 \times a) - \Delta P}{a}$ | $\pi = \frac{m^2 - \Delta L}{m^2}$ | `P35` tidak menulis pengali `4` (lihat Bab IV) |
 | **Step 4 (`P13–P15, P37–P39`)** | Substitusi dan Reduksi $\frac{8}{30} \to \frac{4}{15}$ | $\sigma = \left[\frac{4}{15} \times \left(\frac{4a - \Delta P}{a}\right)\right] \times I_\zeta$ | $\sigma = \left[\frac{4}{15} \times \left(\frac{m^2 - \Delta L}{m^2}\right)\right] \times I_\zeta$ | Penyederhanaan pembilang/penyebut bagi 2 |
 | **Step 5–6 (`P17–P25, P41–P43`)** | Isolasi Operator Invers $\pi$ | $\pi = (4^{-1} \times 15 \times \sigma) \times I_\zeta^{-1}$ | $\pi = (4^{-1} \times 15 \times \sigma) \times I_\zeta^{-1}$ | Bentuk tertutup bebas konstanta $\pi$ |
-| **Step 7 (`P29, P45, P47`)** | Penutupan Master Diferensial | $\Delta P = \left[4 - (4^{-1} \times 15 \times \sigma \times I_\zeta^{-1})\right] \times a$ | $\Delta L = \left[1 - (4^{-1} \times 15 \times \sigma \times I_\zeta^{-1})\right] \times m^2$ | `P47` memakai notasi kompak $I_\zeta^{(-1)}$ |
+| **Step 7 (`P29, P45, P47`)** | Penutupan Master Diferensial | $\Delta P = \left[4 - (4^{-1} \times 15 \times \sigma \times I_\zeta^{-1})\right] \times a$ | $\Delta L = \left[1 - (4^{-2} \times 15 \times \sigma \times I_\zeta^{-1})\right] \times m^2$ | `P45/P47` memakai $4^{-2}$ (memulihkan $1 - \frac{\pi}{4}$); `P47` kompak $I_\zeta^{(-1)}$ |
 | **Einstein (`P49–P55`)** | Ekstensi Tensor Medan | **Baseline:** $G_{\mu\nu} = 8\pi G T_{\mu\nu}$ (`P49`) | **Tertutup:** $G_{\mu\nu} = 30 \times \sigma \times I_\zeta^{-1} G T_{\mu\nu}$ (`P55`) | Reduksi $8 \times 4^{-1} \times 15 = 30$; $c=1$ tersirat |
 | **Heisenberg (`P57–P71`)** | Ekstensi Batas Kuantum | **Baseline:** $\Delta x \times \Delta p \ge \frac{h}{4\pi}$ (`P63`) | **Tertutup:** $\Delta x \times \Delta p \ge h \times (15 \times \sigma)^{-1} \times I_\zeta$ (`P71`) | Pembatalan $4 \times 4^{-1} = 1$ (`P67`) |
-| **Domain 5 (`P73–P81`)** | Turunan Waktu & Binomial | **Baseline:** $\Delta L$ statis $m^2$ (`P73`) | **Tertutup:** Faktor $\Delta L \times \left[\frac{d}{dt}(m^2) + \frac{\frac{d}{dt}(m^{m+2})}{m^m}\right]$ (`P81`) | Audit `n` vs `2`, `x^k` vs `m^k`, `+ +`, dimensi |
+| **Domain 5 (`P73–P81`)** | Turunan Waktu & Binomial | **Baseline:** $\Delta L$ statis $m^2$ (`P73`) | **Tertutup:** Prafaktor $4^{-2}$ kali $\left[\frac{d}{dt}(m^2) + \frac{\frac{d}{dt}(m^{m+2})}{m^m}\right]$ (`P81`) | `P79/P81` pakai $4^{-2}$; audit `n` vs `2`, `x^k` vs `m^k`, `+ +`, dimensi |
 
 ```mermaid
 flowchart TD
@@ -380,16 +380,16 @@ $$
 $$
 
 #### Langkah B7 — Penutupan Master Cabang B Bentuk Integral (P45) dan Operator Kompak (P47)
-- **Penjelasan Mudah:** Menyubstitusikan kembali ekspresi invers operator ke dalam relasi luas awal (`P45`) serta menuliskannya dalam bentuk kompak menggunakan $I_\zeta^{(-1)}$ (`P47`).
-- **Bentuk Ringkas:** $\Delta L = \left[1 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times I_\zeta^{(-1)}\right)\right] \times m^2$
+- **Penjelasan Mudah:** Menyubstitusikan ekspresi invers operator $\pi$ ke dalam suku $\pi \times 4^{(-1)}$ pada relasi luas awal (`P31`), sehingga $4^{(-1)} \times 4^{(-1)} = 4^{(-2)}$ pada bentuk integral penuh (`P45`) maupun bentuk kompak menggunakan $I_\zeta^{(-1)}$ (`P47`).
+- **Bentuk Ringkas:** $\Delta L = \left[1 - \left(\left(4^{(-2)} \times 15 \times \sigma\right) \times I_\zeta^{(-1)}\right)\right] \times m^2$
 - **Bentuk Lengkap Manuskrip (`P45` dan `P47`):**
 
 $$
-\Delta_{(L_{(Square)} - L_{(Circle)})} = \left[\left(1 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times m^{2}\right]
+\Delta_{(L_{(Square)} - L_{(Circle)})} = \left[\left(1 - \left(\left(4^{(-2)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times m^{2}\right]
 $$
 
 $$
-\Delta_{(L_{(Square)} - L_{(Circle)})} = \left[\left(1 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times I_{\zeta}^{(-1)}\right)\right) \times m^{2}\right]
+\Delta_{(L_{(Square)} - L_{(Circle)})} = \left[\left(1 - \left(\left(4^{(-2)} \times 15 \times \sigma\right) \times I_{\zeta}^{(-1)}\right)\right) \times m^{2}\right]
 $$
 
 ---
@@ -540,21 +540,21 @@ $$
 $$
 
 #### Langkah D4 — Substitusi π dan Pergeseran Variabel x^k ke m^k (P79)
-- **Penjelasan Mudah:** Mengganti $\pi \times 4^{(-1)}$ dengan bentuk operator tertutup $(4^{(-1)} \times 15 \times \sigma) \times I_\zeta^{(-1)}$ sekaligus mengganti variabel $x^k$ pada penjumlahan binomial menjadi $m^k$.
-- **Bentuk Ringkas:** $\Delta L = \left[1 - \left(4^{(-1)} \times 15 \times \sigma \times I_\zeta^{(-1)}\right)\right] \times \left[\frac{d}{dt}\left(\sum_{i=k}^{2} \binom{2}{i} m^{k-2} (-1)^k m^k\right) + \frac{\frac{d}{dt}(m^{m+2})}{m^m}\right]$
+- **Penjelasan Mudah:** Menyubstitusikan bentuk tertutup $\pi$ ke dalam $\pi \times 4^{(-1)}$ sehingga terbentuk faktor $(4^{(-2)} \times 15 \times \sigma) \times I_\zeta^{(-1)}$ (karena $4^{(-1)} \times 4^{(-1)} = 4^{(-2)}$) sekaligus mengganti variabel $x^k$ pada penjumlahan binomial menjadi $m^k$.
+- **Bentuk Ringkas:** $\Delta L = \left[1 - \left(4^{(-2)} \times 15 \times \sigma \times I_\zeta^{(-1)}\right)\right] \times \left[\frac{d}{dt}\left(\sum_{i=k}^{2} \binom{2}{i} m^{k-2} (-1)^k m^k\right) + \frac{\frac{d}{dt}(m^{m+2})}{m^m}\right]$
 - **Bentuk Lengkap Manuskrip:**
 
 $$
-\Delta_{(L_{(Square)} - L_{(Circle)})} = \left[\left(1 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times \left(\left(\frac{d}{dt}\left(\sum_{(i=k)}^{2} \binom{2}{i} m^{(k-2)} (-1)^{k} m^{k}\right)\right) + \frac{\left[\frac{d}{dt}\left(m^{(m+2)}\right)\right]}{\left(m^{m}\right)}\right)\right]
+\Delta_{(L_{(Square)} - L_{(Circle)})} = \left[\left(1 - \left(\left(4^{(-2)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times \left(\left(\frac{d}{dt}\left(\sum_{(i=k)}^{2} \binom{2}{i} m^{(k-2)} (-1)^{k} m^{k}\right)\right) + \frac{\left[\frac{d}{dt}\left(m^{(m+2)}\right)\right]}{\left(m^{m}\right)}\right)\right]
 $$
 
 #### Langkah D5 — Bentuk Penutup Turunan Waktu Cabang B (P81)
-- **Penjelasan Mudah:** Menyederhanakan suku penjumlahan binomial menjadi $\frac{d}{dt}(m^2)$, sehingga menghasilkan persamaan penutup akhir halaman 8 (`[Repository Gap — Author Clarification Required]` atas reduksi sumasi dan kesetaraan satuan).
-- **Bentuk Ringkas:** $\Delta L = \left[1 - \left(4^{(-1)} \times 15 \times \sigma \times I_\zeta^{(-1)}\right)\right] \times \left(\frac{d}{dt}(m^2) + \frac{\frac{d}{dt}(m^{m+2})}{m^m}\right)$
+- **Penjelasan Mudah:** Menyederhanakan suku penjumlahan binomial menjadi $\frac{d}{dt}(m^2)$ dengan tetap mempertahankan prafaktor $4^{(-2)}$, sehingga menghasilkan persamaan penutup akhir halaman 8 (`[Repository Gap — Author Clarification Required]` atas reduksi sumasi dan kesetaraan satuan).
+- **Bentuk Ringkas:** $\Delta L = \left[1 - \left(4^{(-2)} \times 15 \times \sigma \times I_\zeta^{(-1)}\right)\right] \times \left(\frac{d}{dt}(m^2) + \frac{\frac{d}{dt}(m^{m+2})}{m^m}\right)$
 - **Bentuk Lengkap Manuskrip:**
 
 $$
-\Delta_{(L_{(Square)} - L_{(Circle)})} = \left[\left(1 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times \left(\left(\frac{d}{dt}\left(m^{2}\right)\right) + \frac{\left[\frac{d}{dt}\left(m^{(m+2)}\right)\right]}{\left(m^{m}\right)}\right)\right]
+\Delta_{(L_{(Square)} - L_{(Circle)})} = \left[\left(1 - \left(\left(4^{(-2)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times \left(\left(\frac{d}{dt}\left(m^{2}\right)\right) + \frac{\left[\frac{d}{dt}\left(m^{(m+2)}\right)\right]}{\left(m^{m}\right)}\right)\right]
 $$
 
 #### Epigraf dan Atribusi Penutup Manuskrip (P83-P85, Halaman 8)
@@ -594,8 +594,8 @@ Untuk ketertelusuran arsip penuh, tabel berikut mencatat seluruh 46 paragraf isi
 | **P39** | Hal. 4 | Cabang B | Langkah 4b: Reduksi rasional 8/30 ke 4/15 | `σ = {({4 × {(m^2 - ∆_L) / m^2}} / 15) × ∫_0^(ζ(s)=(-1/12)) (r^4 f(r) dr)}` |
 | **P41** | Hal. 4 | Cabang B | Langkah 5: Identitas kuosien luas | `(4^-1 × 15 × σ) / (∫_0^(ζ(s)=(-1/12)) (r^4 f(r) dr)) = {(m^2 - ∆_L) / m^2}` |
 | **P43** | Hal. 4 | Cabang B | Langkah 6: Bentuk operator invers $\pi$ | `π = ((4^-1 × 15 × σ) × (∫_0^(ζ(s)=(-1/12)) (r^4 f(r) dr))^-1)` |
-| **P45** | Hal. 4 | Cabang B | Langkah 7: Penutupan integral Cabang B | `∆_L = {(1 - ((4^-1 × 15 × σ) × (∫_0^(ζ(s)=(-1/12)) (r^4 f(r) dr))^-1)) × m^2}` |
-| **P47** | Hal. 5 | Cabang B | Langkah 7: Penutupan kompak $I_\zeta^{(-1)}$ | `∆_L = {(1 - ((4^-1 × 15 × σ) × I_ζ^(-1))) × m^2}` |
+| **P45** | Hal. 4 | Cabang B | Langkah 7: Penutupan integral Cabang B | `∆_L = {(1 - ((4^-2 × 15 × σ) × (∫_0^(ζ(s)=(-1/12)) (r^4 f(r) dr))^-1)) × m^2}` |
+| **P47** | Hal. 5 | Cabang B | Langkah 7: Penutupan kompak $I_\zeta^{(-1)}$ | `∆_L = {(1 - ((4^-2 × 15 × σ) × I_ζ^(-1))) × m^2}` |
 | **P49** | Hal. 5 | Einstein | Langkah E1: Persamaan medan dasar | `G_{μν} = 8πGT_{μν}` |
 | **P51** | Hal. 5 | Einstein | Langkah E2: Pemanggilan ulang $\pi$ | `π = ((4^-1 × 15 × σ) × (∫_0^(ζ(s)=(-1/12)) (r^4 f(r) dr))^-1)` |
 | **P53** | Hal. 5 | Einstein | Langkah E3: Substitusi $\pi$ ke tensor | `G_{μν} = (8 × ((4^-1 × 15 × σ) × (∫_0^(ζ(s)=(-1/12)) (r^4 f(r) dr))^-1) G T_{μν})` |
@@ -611,8 +611,8 @@ Untuk ketertelusuran arsip penuh, tabel berikut mencatat seluruh 46 paragraf isi
 | **P73** | Hal. 7 | Domain 5 | Langkah D1: Pemanggilan dasar Cabang B | `∆_(L_(Square) - L_(Circle)) = {(1 - (π × 4^-1)) × m^2}` |
 | **P75** | Hal. 7 | Domain 5 | Langkah D2: Kuosien binomial penuh + `+ +` | `∆_L = {(1 - (π × 4^-1)) × ((A_1 × B_1 / A_2) + + (d/dt(m^(m+2)) / m^m))}` |
 | **P77** | Hal. 7 | Domain 5 | Langkah D3: Reduksi kuosien binomial ($x^k$) | `∆_L = {(1 - (π × 4^-1)) × (d/dt(∑_(i=k)^2 C(2,i) m^(k-2) (-1)^k x^k) + d/dt(m^(m+2))/m^m)}` |
-| **P79** | Hal. 8 | Domain 5 | Langkah D4: Substitusi $\pi$ dan $x^k \to m^k$ | `∆_L = {(1 - ((4^-1 × 15 × σ) × I_ζ^-1)) × (d/dt(∑_(i=k)^2 C(2,i) m^(k-2) (-1)^k m^k) + d/dt(m^(m+2))/m^m)}` |
-| **P81** | Hal. 8 | Domain 5 | Langkah D5: Penutupan turunan waktu $m^2$ | `∆_L = {(1 - ((4^-1 × 15 × σ) × I_ζ^-1)) × (d/dt(m^2) + d/dt(m^(m+2))/m^m)}` |
+| **P79** | Hal. 8 | Domain 5 | Langkah D4: Substitusi $\pi$ dan $x^k \to m^k$ | `∆_L = {(1 - ((4^-2 × 15 × σ) × I_ζ^-1)) × (d/dt(∑_(i=k)^2 C(2,i) m^(k-2) (-1)^k m^k) + d/dt(m^(m+2))/m^m)}` |
+| **P81** | Hal. 8 | Domain 5 | Langkah D5: Penutupan turunan waktu $m^2$ | `∆_L = {(1 - ((4^-2 × 15 × σ) × I_ζ^-1)) × (d/dt(m^2) + d/dt(m^(m+2))/m^m)}` |
 | **P83** | Hal. 8 | Epigraf | Kutipan penutup | `“ Don’t doubt to be Great!”` |
 | **P84** | Hal. 8 | Epigraf | Nama penutup | `[Samuel Hasiholan Omega, S. Tr. T. ]` |
 | **P85** | Hal. 8 | Epigraf | Jabatan organisasi | `(Founder & C.E.O : BeruangLaut.ID)` |
@@ -689,11 +689,11 @@ flowchart LR
   P07      | Cabang A    | Delta_P = (4 - pi) * a                         | TERVERIFIKASI (solver.py)
   P29      | Cabang A    | Delta_P = (4 - (4^-1 * 15 * sigma * Iz^-1)) * a | RESIDU 0.0 (PASS)
   P35      | Cabang B    | pi = (m^2 - Delta_L) / m^2                     | DIAUDIT (Faktor 4x)
-  P47      | Cabang B    | Delta_L = (1 - (4^-1 * 15 * sigma * Iz^-1))*m^2 | SIMBOLIK KOMPAK
+  P47      | Cabang B    | Delta_L = (1 - (4^-2 * 15 * sigma * Iz^-1))*m^2 | KOMPAK 4^-2 (1 - pi/4)
   P55      | Einstein    | G_uv = 30 * sigma * Iz^-1 * G * T_uv           | DIAUDIT (c=1 / Celah PDE)
   P71      | Heisenberg  | (dx * dp) >= h * (15 * sigma)^-1 * I_zeta      | DIAUDIT (4x / Celah QF)
   P75      | Domain 5    | Kuosien A1*B1/A2 + + d/dt(m^(m+2))/m^m         | DIAUDIT (n vs 2, x vs m)
-  P81      | Domain 5    | Delta_L_t = [...] * (d/dt(m^2) + d/dt(m^(m+2))/m^m) | DIAUDIT (Celah Dimensi)
+  P81      | Domain 5    | Delta_L_t = [4^-2 ...] * (d/dt(m^2) + ...)     | DIAUDIT (4^-2 / Dimensi)
   -----------------------------------------------------------------------------------------------
   Telemetri solver.py: absolute_residual_error = +0.0000000000000000e+00 | AUDIT STATUS: PASS
   ```
@@ -709,10 +709,10 @@ flowchart LR
   ```text
   [HASIL AUDIT /strix — MODE FULL STRICT]
   1. [PASS] Cabang A & solver.py   : Residu = 0.0; invarian sigma_quad = 0.25 * sigma_manuscript terkonfirmasi.
-  2. [FLAG] Cabang B (P35 -> P47)  : Faktor 4 dihilangkan di P35; P45/P47 bernilai (1 - pi)*m^2 di bawah sigma_ms.
+  2. [FLAG] Cabang B (P35 -> P47)  : Faktor 4 dihilangkan di P35; penutupan P45/P47 pakai 4^-2 -> (1 - pi/4)*m^2 di bawah sigma_ms.
   3. [FLAG] Einstein (P49-P55)     : Satuan natural c=1 tersirat; skala turun 4x bila sigma_quad masuk tanpa *4.
   4. [FLAG] Heisenberg (P57-P71)   : Tanda aman jika sigma < 0; sigma_quad menggeser batas 4x menjadi 2*hbar.
-  5. [FLAG] Domain 5 (P75-P81)     : n vs 2 di A1; i=k tak terikat; x^k vs m^k; '+ +'; dimensi d/dt(m^(m+2))/m^m.
+  5. [FLAG] Domain 5 (P75-P81)     : P79/P81 pakai 4^-2; audit n vs 2, i=k tak terikat, x^k vs m^k, '+ +', dimensi d/dt(m^(m+2))/m^m.
   6. [PASS] Higienitas Dokumen     : 0 LaTeX di heading, 0 blok referensi otomatis, 0 penutup penekanan di inline math.
   ```
 
@@ -720,11 +720,12 @@ flowchart LR
 - **Sintaks Pemanggilan:** `/humanize --branch=A --equation=7 --domain=robotics` (mendukung `robotics`, `fluid-dynamics`, dan `signal-processing`).
 - **Parameter Input:** `--branch` (`A`, `B`, `E`, `H`, `D5`), `--equation` (`1..7`, `E1..E4`, `H0..H7`, `D1..D5`, atau `P07..P81`), `--domain` (`robotics`, `fluid-dynamics`, `signal-processing`).
 - **Logika Eksekusi:**
-  1. Mengambil persamaan penutup acuan, misalnya Cabang A Langkah 7 (`P29`):
+  1. Mengambil persamaan penutup acuan, misalnya Cabang A Langkah 7 (`P29`), sebagaimana tercantum di bawah ini.
+  2. Memetakan variabel simbolik ke konsep teknik nyata pada tiga domain teruji sambil menjaga batas `[Repository Gap — Author Clarification Required]`.
 
-     $$\Delta_{(P_{(Square)} - P_{(Circle)})} = \left[\left(4 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times a\right]$$
-     
-  3. Memetakan variabel simbolik ke konsep teknik nyata pada tiga domain teruji sambil menjaga batas `[Repository Gap — Author Clarification Required]`.
+$$
+\Delta_{(P_{(Square)} - P_{(Circle)})} = \left[\left(4 - \left(\left(4^{(-1)} \times 15 \times \sigma\right) \times \left(\int_{0}^{\zeta(s) = \left(-\frac{1}{12}\right)} \left(r^{4} f(r)\,dr\right)\right)^{(-1)}\right)\right) \times a\right]
+$$
 
 - **Contoh 1 — Domain Robotika dan Sistem Otonom (`--domain=robotics`):**
   - *Pemetaan Konseptual:* Faktor $4$ merepresentasikan keliling sel *occupancy grid* persegi ($4a$), sedangkan $\pi$ merepresentasikan lintasan putar melingkar robot diferensial. Selisih $\Delta P$ adalah margin sudut yang perlu dikompensasi perencana lintasan (*motion planner*), sementara $\sigma \times I_\zeta^{(-1)}$ bekerja sebagai penala kelengkungan dinamis.
@@ -739,27 +740,35 @@ flowchart LR
 
 ### A. Audit Pengelompokan Aljabar Langkah 3 dan Transisi Koefisien 4^-1 (Invarian Kuadran)
 
-1. **Audit Pengelompokan Langkah 3 (`P11`):**
-   Dari $\Delta P = (4 - \pi) \times a = (4 \times a) - (\pi \times a)$, isolasi $\pi$ secara homogen menuntut pengelompokan eksplisit:
+**1. Audit Pengelompokan Langkah 3 (`P11`):**
+Dari $\Delta P = (4 - \pi) \times a = (4 \times a) - (\pi \times a)$, isolasi $\pi$ secara homogen menuntut pengelompokan eksplisit:
 
-   $$\pi = \frac{(4 \times a) - \Delta_{(P_{(Square)} - P_{(Circle)})}}{a} = 4 - \frac{\Delta_{(P_{(Square)} - P_{(Circle)})}}{a}$$
+$$
+\pi = \frac{(4 \times a) - \Delta_{(P_{(Square)} - P_{(Circle)})}}{a} = 4 - \frac{\Delta_{(P_{(Square)} - P_{(Circle)})}}{a}
+$$
 
-   Ekspresi manuskrip `P11`, `P19`, dan `P21` secara tepat menulis `((4 × a) - ∆_P) / a` sehingga kehomogenan dimensi tetap terjaga untuk setiap $a \neq 0$, berbeda dengan draf OCR awal tanpa tanda kurung `(4 - ∆_P)/a`.
+Ekspresi manuskrip `P11`, `P19`, dan `P21` secara tepat menulis `((4 × a) - ∆_P) / a` sehingga kehomogenan dimensi tetap terjaga untuk setiap $a \neq 0$, berbeda dengan draf OCR awal tanpa tanda kurung `(4 - ∆_P)/a`.
 
-3. **Transisi Koefisien** $\frac{8\pi}{30} \to \frac{4}{15}$ **dan Invarian Normalisasi Kuadran** `solver.py`:
-   Pada `P09` dan `P33`, manuskrip mendefinisikan kopling lingkaran penuh sebagai:
+**2. Transisi Koefisien** $\frac{8\pi}{30} \to \frac{4}{15}$ **dan Invarian Normalisasi Kuadran** `solver.py`:
+Pada `P09` dan `P33`, manuskrip mendefinisikan kopling lingkaran penuh sebagai:
 
-   $$\sigma_{\text{manuscript}} = \left(\frac{8 \times \pi}{30}\right) \times I_\zeta = \frac{4\pi}{15} \times I_\zeta$$
+$$
+\sigma_{\text{manuscript}} = \left(\frac{8 \times \pi}{30}\right) \times I_\zeta = \frac{4\pi}{15} \times I_\zeta
+$$
 
-   yang disederhanakan pada `P15` dan `P39` (membagi $8$ dan $30$ dengan $2$), menghasilkan rekonstruksi pada `P25` dan `P43`:
+yang disederhanakan pada `P15` dan `P39` (membagi $8$ dan $30$ dengan $2$), menghasilkan rekonstruksi pada `P25` dan `P43`:
 
-   $$\pi = \left(4^{(-1)} \times 15 \times \sigma_{\text{manuscript}}\right) \times I_\zeta^{(-1)}$$
+$$
+\pi = \left(4^{(-1)} \times 15 \times \sigma_{\text{manuscript}}\right) \times I_\zeta^{(-1)}
+$$
 
-   Sebaliknya, `solver.py` (baris `102` dan `170`) memakai normalisasi satu kuadran Kartesius ($8/4 = 2$, $\frac{2}{30} = \frac{1}{15}$):
+Sebaliknya, `solver.py` (baris `102` dan `170`) memakai normalisasi satu kuadran Kartesius ($8/4 = 2$, $\frac{2}{30} = \frac{1}{15}$):
 
-   $$\sigma_{\text{quad}} = 4^{(-1)} \times \sigma_{\text{manuscript}} = \frac{\pi \times I_\zeta}{15} \iff \pi = \left(15 \times \sigma_{\text{quad}}\right) \times I_\zeta^{(-1)}$$
+$$
+\sigma_{\text{quad}} = 4^{(-1)} \times \sigma_{\text{manuscript}} = \frac{\pi \times I_\zeta}{15} \iff \pi = \left(15 \times \sigma_{\text{quad}}\right) \times I_\zeta^{(-1)}
+$$
 
-   Keduanya ekuivalen secara matematis selama rasio $\sigma_{\text{quad}} = 4^{-1} \times \sigma_{\text{manuscript}}$ (atau $\sigma_{\text{manuscript}} = 4 \times \sigma_{\text{quad}}$) dipertahankan. Sebagai catatan transparansi kode repositori, skrip visualisasi opsional `generate_simulation.py` pada baris `130` (`sigma_ms = sigma_quad / 4.0`) dan baris `808` (`σ_quad = 4 × σ_ms`) memuat label resiprokal terbalik dibandingkan konvensi matematis `solver.py`; dokumen ini menegaskan `solver.py` dan persamaan manuskrip sebagai rujukan kebenaran numerik yang sah.
+Keduanya ekuivalen secara matematis selama rasio $\sigma_{\text{quad}} = 4^{-1} \times \sigma_{\text{manuscript}}$ (atau $\sigma_{\text{manuscript}} = 4 \times \sigma_{\text{quad}}$) dipertahankan. Sebagai catatan transparansi kode repositori, skrip visualisasi opsional `generate_simulation.py` pada baris `130` (`sigma_ms = sigma_quad / 4.0`) dan baris `808` (`σ_quad = 4 × σ_ms`) memuat label resiprokal terbalik dibandingkan konvensi matematis `solver.py`; dokumen ini menegaskan `solver.py` dan persamaan manuskrip sebagai rujukan kebenaran numerik yang sah.
 
 ### B. Sanitasi PDF Type0 CIDFont dan Otoritas Ground-Truth
 
@@ -775,8 +784,8 @@ Pemeriksaan struktur internal `Samuel-Navier Stocks Equation Solution.pdf` (`Pag
 
 ### C. Audit Diskrepansi Lintas Domain (Cabang B, Einstein, Heisenberg, dan Domain 5)
 
-1. **Diskrepansi Faktor 4 pada Cabang B (`P31` vs. `P35`, `P41`, `P45`, `P47`):**
-   Dari `P31` ($\Delta L = (1 - \pi \times 4^{-1}) \times m^2$), pengisolasian $\pi$ secara aljabar seharusnya menghasilkan $\pi = 4 \times \frac{m^2 - \Delta L}{m^2}$. Namun pada `P35`, manuskrip menuliskan $\pi = \frac{m^2 - \Delta L}{m^2}$ tanpa faktor $4$ (yang sesungguhnya bernilai $\frac{\pi}{4}$). Ketika hasil ini diteruskan ke `P37–P43` dan disubstitusikan ke `P45`/`P47` ($\Delta L = [1 - (4^{-1} \times 15 \times \sigma \times I_\zeta^{-1})] \times m^2$), substitusi $\sigma_{\text{manuscript}} = \frac{4\pi}{15} I_\zeta$ menyebabkan ruas dalam bernilai $(1 - \pi) m^2 \approx -2{,}14159\,m^2$, bukan $(1 - \frac{\pi}{4}) m^2 \approx +0{,}21460\,m^2$ (kecuali dipakai $\sigma_{\text{eff}} = \frac{1}{4}\sigma_{\text{manuscript}}$). Persamaan sumber tetap disajikan utuh tanpa modifikasi paksa.
+1. **Audit Faktor 4 pada Cabang B (`P31` vs. `P35`, `P41`, serta Pemulihan `4^-2` pada `P45` dan `P47`):**
+   Dari `P31` ($\Delta L = (1 - \pi \times 4^{-1}) \times m^2$), pengisolasian $\pi$ secara aljabar menuntut $\pi = 4 \times \frac{m^2 - \Delta L}{m^2}$. Pada langkah perantara `P35`, manuskrip tetap menuliskan $\pi = \frac{m^2 - \Delta L}{m^2}$ tanpa faktor pengali $4$ (yang secara aljabar mewakili $\frac{\pi}{4}$). Meskipun demikian, pada persamaan penutup `P45` dan `P47` dalam revisi manuskrip mutakhir (`Pages 4–5`), substitusi $\pi = (4^{(-1)} \times 15 \times \sigma) \times I_\zeta^{(-1)}$ ke dalam $\pi \times 4^{(-1)}$ kini dituliskan secara eksplisit dengan eksponen $4^{(-2)}$ ($\Delta L = [1 - (4^{(-2)} \times 15 \times \sigma \times I_\zeta^{(-1)})] \times m^2$). Di bawah normalisasi lingkaran penuh $\sigma_{\text{manuscript}} = \frac{4\pi}{15} I_\zeta$, faktor $4^{(-2)} \times 15 \times \frac{4\pi}{15} = \frac{\pi}{4}$ memulihkan prafaktor geometris eksak $(1 - \frac{\pi}{4}) m^2 \approx +0{,}21460\,m^2$ tanpa tanda negatif. Sebaliknya, jika nilai kuadran $\sigma_{\text{quad}} = 4^{-1}\sigma_{\text{manuscript}}$ dari `solver.py` disubstitusikan langsung ke `P45`/`P47` tanpa pengali balik $4$, hasilnya bergeser menjadi $(1 - \frac{\pi}{16}) m^2 \approx +0{,}80365\,m^2$. Persamaan sumber `P35` tetap disajikan utuh tanpa modifikasi paksa demi keutuhan arsip.
 
 2. **Audit Ekstensi Tensor Einstein (`P49–P55`, Halaman 5):**
    - **Satuan Natural** $c = 1$ **vs.** $c^{-4}$: Persamaan relativistik SI mensyaratkan $G_{\mu\nu} = \frac{8\pi G}{c^4} T_{\mu\nu}$; `P49` menghilangkan $c^{-4}$ secara implisit dengan asumsi $c = 1$ (`[Repository Gap — Author Clarification Required]`).
@@ -796,7 +805,7 @@ Pemeriksaan struktur internal `Samuel-Navier Stocks Equation Solution.pdf` (`Pag
    - *Operator Ganda `+ +` (`P75`):* Teks OMML memuat dua tanda tambah berurutan (` + + `) sebelum suku pecahan terakhir.
    - *Integral Tanpa Batas dan Tanpa Diferensial (`P75`):* Ekspresi $\int (m^m)$ muncul empat kali tanpa batas integrasi maupun diferensial ($dm$ atau $dt$).
    - *Ketidakhomogenan Dimensi (`P75–P81`):* Mengganti $m^2$ (`[L^2]`) pada `P73` dengan $\frac{d}{dt}(m^2) + \frac{\frac{d}{dt}(m^{m+2})}{m^m}$ mengubah dimensi dari luas menjadi laju luas (`[L^2 T^-1]`), sementara suku kedua bernilai $m^2 \frac{dm}{dt} \ln m + (m+2)m \frac{dm}{dt}$ yang mencampurkan orde panjang `[L^3 T^-1]` dan logaritma transendental $\ln m$ kecuali $m$ sepenuhnya nondimensi.
-   - *Pewarisan Faktor-4 dan Celah PDE:* Persamaan `P79` dan `P81` mewarisi prafaktor Cabang B Langkah 7 ($1 - \pi$ di bawah $\sigma_{\text{manuscript}}$) serta belum disertai derivasi yang menghubungkannya ke persamaan kontinum Navier-Stokes 3D.
+   - *Keselarasan Prafaktor `4^-2` dan Celah PDE:* Pada revisi manuskrip mutakhir (`Page 8`), `P79` dan `P81` kini memakai eksponen $4^{(-2)}$ yang selaras dengan `P45` dan `P47`, sehingga prafaktornya tepat memulihkan $1 - \frac{\pi}{4} \approx +0{,}21460$ di bawah $\sigma_{\text{manuscript}}$ (atau bergeser menjadi $1 - \frac{\pi}{16}$ apabila $\sigma_{\text{quad}}$ dimasukkan langsung tanpa pengali $4$). Meskipun demikian, derivasi yang menghubungkan ekspansi turunan waktu tersebut ke persamaan kontinum Navier-Stokes 3D tetap berstatus `[Repository Gap — Author Clarification Required]`.
 
 ### D. Peta Jalan Validasi dan Pengembangan Lanjutan
 
